@@ -1,0 +1,104 @@
+@use 'variables';
+
+.card {
+  box-sizing: border-box;
+  width: variables.$card-width;
+  height: variables.$card-height;
+  background-color: variables.$card-background-color;
+  border-radius: variables.$card-border-radius;
+  border: variables.$card-border;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+
+  &__image {
+    width: variables.$card-image-width;
+    height: variables.$card-image-height;
+    margin-top: 32px;
+    object-fit: cover;
+    border-top-left-radius: variables.$card-border-radius;
+    border-top-right-radius: variables.$card-border-radius;
+  }
+
+  &__title {
+    font-size: variables.$card-title-font-size;
+    line-height: 18px;
+    font-weight: variables.$card-title-font-weight;
+    color: variables.$card-title-color;
+    margin: 40px 16px 0;
+  }
+
+  &__code {
+    width: calc(100% - 32px);
+    margin: 4px 16px 0;
+    text-align: left;
+    font-size: variables.$card-code-font-size;
+    font-weight: variables.$card-code-font-weight;
+    color: variables.$card-code-color;
+  }
+
+  &__rating {
+    width: calc(100% - 32px);
+    margin: 16px 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__reviews {
+    font-size: variables.$card-reviews-font-size;
+    font-weight: variables.$card-reviews-font-weight;
+    color: variables.$card-reviews-color;
+    margin: 0;
+  }
+
+  &__price {
+    width: calc(100% - 32px);
+    margin: 24px 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &-label {
+      font-size: variables.$card-price-label-font-size;
+      font-weight: variables.$card-price-label-font-weight;
+      color: variables.$card-price-label-color;
+      margin: 0;
+    }
+
+    &-value {
+      font-size: variables.$card-price-value-font-size;
+      font-weight: variables.$card-price-value-font-weight;
+      color: variables.$card-price-value-color;
+      margin: 0;
+    }
+  }
+
+  &__button {
+    margin: 16px 0;
+    width: 166px;
+    height: 40px;
+    font-size: variables.$card-button-font-size;
+    font-weight: variables.$card-button-font-weight;
+    color: variables.$card-button-color;
+    background-color: variables.$card-button-background-color;
+    border-radius: variables.$card-button-border-radius;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
+
+    &:hover {
+      color: variables.$card-button-hover-color;
+      background-color: variables.$card-button-hover-background-color;
+      border: variables.$card-button-hover-border;
+    }
+  }
+}
