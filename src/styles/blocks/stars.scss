@@ -2,21 +2,20 @@
   display: flex;
 
   .stars__star {
-    width: 16px;
-    height: 16px;
-    margin-right: 4px;
+    width: $star-size;
+    height: $star-size;
     background-image: url(../images/star.svg);
     background-size: cover;
     background-repeat: no-repeat;
+
+    &:not(:last-child) {
+      margin-right: $star-space;
+    }
   }
 
-  .stars__star:last-of-type {
-    margin-right: 0;
-  }
-
-  @for $index from 1 through $count-active-stars {
-    &__star:nth-child(-n + #{$index}) {
-      background-image: url(../images/star-active.svg);
+  @for $i from 1 through $count-active-stars {
+    &--#{$i} &__star:nth-child(-n + #{$i}) {
+      background-image: url('../images/star-active.svg');
     }
   }
 }
