@@ -14,7 +14,9 @@
     margin-right: 0;
   }
 
-  .stars__star:nth-child(-n + 4) {
-    background-image: url(../images/star-active.svg);
+  @for $index from 1 through $count-active-stars {
+    &__star:nth-child(-n + #{$index}) {
+      background-image: url(../images/star-active.svg);
+    }
   }
 }
