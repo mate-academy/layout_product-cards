@@ -1,0 +1,21 @@
+.stars {
+  display: flex;
+
+  .stars__star {
+    width: $star-size;
+    height: $star-size;
+    background-image: url(../images/star.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+
+    &:not(:last-child) {
+      margin-right: $star-space;
+    }
+  }
+
+  @for $i from 1 through $count-active-stars {
+    &--#{$i} &__star:nth-child(-n + #{$i}) {
+      background-image: url('../images/star-active.svg');
+    }
+  }
+}
