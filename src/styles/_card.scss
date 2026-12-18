@@ -1,7 +1,8 @@
 @use 'mixins' as *;
+@use 'variables' as *;
 
-.product-card {
-  @include product-card-size(200px, 408px);
+.card {
+  @include card-size(200px, 408px);
 
   border: 1px solid #f3f3f3;
   border-radius: 5px;
@@ -11,19 +12,19 @@
   flex-direction: column;
 
   &__image {
-    @include product-card-size(160px, 134px);
+    @include card-size(160px, 134px);
 
     margin: 0 auto 40px;
   }
 
   &__title {
-    @include text-parametrs(500, 12px, 18px, var(--primary-text-color));
+    @include text-parametrs(500, 12px, 18px, $primary-text-color);
 
     margin-bottom: 4px;
   }
 
   &__code {
-    @include text-parametrs(400, 10px, 14px, var(--secondary-text-color));
+    @include text-parametrs(400, 10px, 14px, $secondary-text-color);
 
     margin-bottom: 16px;
   }
@@ -35,7 +36,7 @@
   }
 
   &__reviews {
-    @include text-parametrs(400, 10px, 14px, var(--primary-text-color));
+    @include text-parametrs(400, 10px, 14px, $primary-text-color);
 
     margin: auto 0;
   }
@@ -46,11 +47,11 @@
     margin-bottom: 16px;
 
     &-label {
-      @include text-parametrs(400, 12px, 18px, var(--secondary-text-color));
+      @include text-parametrs(400, 12px, 18px, $secondary-text-color);
     }
 
     &-value {
-      @include text-parametrs(700, 16px, 18px, var(--primary-text-color));
+      @include text-parametrs(700, 16px, 18px, $primary-text-color);
     }
   }
 }
@@ -65,17 +66,16 @@
   border-radius: 5px;
   border: none;
   color: #fff;
-  background-color: var(--button-color);
+  background-color: $button-color;
   cursor: pointer;
 
   font-weight: 700;
   font-size: 14px;
   line-height: 16px;
-  text-transform: uppercase;
 
   &:hover {
-    color: #00acdc;
-    border: 1px solid var(--button-color);
+    color: $button-color;
+    border: 1px solid $button-color;
     background-color: #fff;
   }
 }
