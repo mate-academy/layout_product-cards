@@ -1,29 +1,24 @@
 .stars {
   display: flex;
-}
 
-.stars__star {
-  background-image: url('../images/star.svg');
-  background-repeat: no-repeat;
-  width: 16px;
-  background-position: center;
-  height: 16px;
-  margin-left: 4px;
-}
+  &__star {
+    background-image: url('/src/images/star.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+  }
 
-.stars--4 .stars__star:nth-child(1) {
-  background-image: url('../images/star-active.svg');
-  margin-left: 0;
-}
+  @for $i from 0 through 5 {
+    &--#{$i} {
+      .stars__star:nth-child(-n + #{$i}) {
+        background-image: url('/src/images/star-active.svg');
+      }
 
-.stars--4 .stars__star:nth-child(2) {
-  background-image: url('../images/star-active.svg');
-}
-
-.stars--4 .stars__star:nth-child(3) {
-  background-image: url('../images/star-active.svg');
-}
-
-.stars--4 .stars__star:nth-child(4) {
-  background-image: url('../images/star-active.svg');
+      .stars__star:first-child {
+        margin-left: 0;
+      }
+    }
+  }
 }
