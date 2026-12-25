@@ -1,0 +1,32 @@
+@use './variables';
+
+.card {
+  box-sizing: border-box;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  &__title {
+    display: flex;
+    justify-content: space-between;
+    h2 {
+      font-size: 18px;
+      font-weight: bold;
+      margin: variables.$margin;
+    }
+  }
+  a {
+    &:hover {
+      color: variables.$color;
+    }
+  }
+  &__content {
+    padding: 16px 8px;
+    p {
+      margin: variables.$margin;
+    }
+  }
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
