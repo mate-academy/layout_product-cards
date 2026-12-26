@@ -1,0 +1,25 @@
+@use '../utils/variables.scss' as var;
+
+.stars {
+  display: flex;
+  width: 96px;
+  height: var.$StarSize;
+
+  gap: var.$StarGap;
+
+  &__star {
+    width: var.$StarSize;
+    height: var.$StarSize;
+
+    background-size: auto;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-image: url('../images/star.svg');
+  }
+
+  @for $i from 1 through 5 {
+    &--#{$i} &__star:nth-child(-n + #{$i}) {
+      background-image: url('../images/star-active.svg');
+    }
+  }
+}
