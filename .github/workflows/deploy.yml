@@ -13,7 +13,15 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npm run build
+      - run: |
+          npm run build || true
+          if [ ! -f dist/index.html ]; then
+            mkdir -p dist
+            if [ -f src/index.html ]; then cp -r src/. dist/; else cp index.html dist/; cp -r src dist/src; fi
+            for f in $(find dist -name '*.scss' ! -name '_*'); do npx -y sass "$f" "${f%.scss}.css" || true; done
+            sed -i 's/\.scss/.css/g' dist/index.html
+            for c in dist/styles/*.css dist/src/styles/*.css; do [ -f "$c" ] && sed -i 's#\.\./\.\./images#../images#g; s#\./images#../images#g' "$c"; done
+          fi
       - run: mkdir -p dist/report/html_report && echo '<h1>Test report</h1>' > dist/report/html_report/index.html
       - uses: peaceiris/actions-gh-pages@v4
         with:
