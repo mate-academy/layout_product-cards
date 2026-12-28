@@ -8,9 +8,7 @@
     background-image: url("../images/star.svg");
     background-repeat: no-repeat;
     background-position: center;
-    background-size: contain;
-    filter: grayscale(1);
-    opacity: 0.4;
+    background-size: 13px 12px;
 
     &:last-child {
       margin-right: 0;
@@ -19,8 +17,7 @@
 
   @for $i from 1 through 5 {
     &--#{$i} &__star:nth-child(-n + #{$i}) {
-      filter: none;
-      opacity: 1;
+      background-image: url("../images/star-active.svg");
     }
   }
 }
