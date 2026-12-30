@@ -1,0 +1,90 @@
+@use '../utils/variables' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding-left: $padding-card;
+  padding-right: $padding-card;
+  padding-top: 32px;
+  width: $card-width;
+  box-sizing: border-box;
+  border: 1px solid $color-neutral;
+
+  &__image {
+    width: 160px;
+    height: 134px;
+    align-self: center;
+  }
+
+  &__title {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    color: $color-text;
+    margin-top: 40px;
+    margin-bottom: 0;
+  }
+
+  &__code {
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 14px;
+    color: $color-secondary-text;
+    margin-top: 4px;
+    margin-bottom: 16px;
+  }
+
+  &__review {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__review-count {
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 14px;
+    color: $color-text;
+  }
+
+  &__price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    margin-bottom: 16px;
+  }
+
+  &__price-label {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: $color-secondary-text;
+  }
+
+  &__price-value {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 18px;
+    color: $color-text;
+  }
+
+  &__link {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 18px;
+    color: $color-white;
+    background-color: $color-main;
+    justify-content: center;
+    display: flex;
+    border-radius: 5px;
+    padding: 10px;
+    border: 1px solid $color-main;
+
+    &:hover {
+      background-color: $color-neutral;
+      color: $color-main;
+    }
+  }
+}
